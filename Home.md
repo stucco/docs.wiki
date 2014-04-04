@@ -5,14 +5,18 @@ stucco documentation
 
 * [Architecture](arch-v1)
 
-## Development
+## Milestones
 
-* [Development](development)
+* [Milestone](milestones)
 
 ## Additional documentation
 
 * The [alignment document](alignment.md) describes the over approach to alignment. 
 * The [metrics document](metrics.md) explains the different sco that may influence the alignment process.
+
+## Development
+
+* [Development](development)
 
 ## Deployment
 
