@@ -3,17 +3,17 @@ stucco documentation
 
 ## Architecture
 
-* [Architecture](./arch-v1.md)
+* [Architecture](arch-v1)
 
 ## Development
 
-* [Development](./development.md)
+* [Development](development)
 
 ## Additional documentation
 
-* The [alignment document](./alignment.md) describes the overall approach to alignment. 
-* The [metrics document](./metrics.md) explains the different scores that may influence the alignment process.
+* The [alignment document](alignment.md) describes the over approach to alignment. 
+* The [metrics document](metrics.md) explains the different sco that may influence the alignment process.
 
 ## Deployment
 
-* [Deployment](./deployment.md)
+* [Deployment](deployment)
