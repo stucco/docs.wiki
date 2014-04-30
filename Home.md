@@ -12,6 +12,6 @@ stucco documentation
 
 ## Additional documentation
 
-* The [alignment document](alignment.md) describes the over approach to alignment. 
-* The [metrics document](metrics.md) explains the different sco that may influence the alignment process.
+* The [alignment document](alignment) describes the over approach to alignment. 
+* The [metrics document](metrics) explains the different sco that may influence the alignment process.
 * [README.md Template](readme-template.md) for new repos.
