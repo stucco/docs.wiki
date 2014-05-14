@@ -124,9 +124,10 @@ The [publish](http://www.rabbitmq.com/amqp-0-9-1-reference.html#basic.publish) o
     false,      // mandatory
     false,      // immediate
 
-The `<routingKeys>` format should be: `stucco.in.<data-type>.<data-name (optional)>`, where:
+The `<routingKeys>` format should be: `stucco.in.<data-type>.<source-name>.<data-name (optional)>`, where:
 
-* data-type (required): the type or type of data, such as cve, nvd, maxmind, cpe, argus, hone.
+* data-type (required): the type of data, either 'structured' or 'unstructured'
+* source-name (required): the source of the collected data, such as cve, nvd, maxmind, cpe, argus, hone.
 * data-name (optional): the name of the data, such as the hostname of the sensor.
 
 The [message options](http://www.rabbitmq.com/amqp-0-9-1-reference.html#class.basic) should be:
