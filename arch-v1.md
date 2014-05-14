@@ -17,7 +17,6 @@
 ## Prerequisites
 
 * [RabbitMQ](http://www.rabbitmq.com/): the message queue that interfaces between the collectors and the [rt processing pipeline](#rt)
-* [Riak](http://basho.com/riak/): the distributed key-value store that stores the raw documents, accessible through the [document-service](#document-service)
 * [Titan](http://thinkaurelius.github.io/titan/): the distributed graph database that stores the knowledge graph, accessible through the [query-service](#query-service)
 * [Logstash](http://logstash.net/): tool for collecting and managing log files from stucco components using [elasticsearch](http://www.elasticsearch.org/overview/elasticsearch/) and [kibana](http://www.elasticsearch.org/overview/kibana/)
 * [etcd](https://github.com/coreos/etcd): tool for sharing configuration and service discovery from stucco components
@@ -429,7 +428,7 @@ GraphSON subgraph representing a document
 
 ### Description
 
-The [document-service](https://github.com/stucco/document-service) stores and makes available the raw documents. The backend storage for the document service is implemented in [Riak](http://basho.com/riak/).
+The [document-service](https://github.com/stucco/document-service) stores and makes available the raw documents. The backend storage is on the local filesystem.
 
 ### Commands
 
