@@ -13,6 +13,6 @@ stucco documentation
 ## Additional documentation
 
 * The [alignment document](alignment) describes the over approach to alignment. 
-* The [metrics document](metrics) explains the different sco that may influence the alignment process.
+* The [metrics document](metrics) explains the different scores that may influence the alignment process.
 * The [query API](query-api) describes the routes for querying the knowledge graph over HTTP.
 * [README.md Template](readme-template.md) for new repos.
