@@ -11,7 +11,29 @@ There are two broad categories of alignment:
   * [Identify equivalent nodes](#identify-equivalent-nodes) and score the confidence that the two nodes refer to the same domain concept.
   * if a suitable match is found, [merge properties](#merge-properties) and [merge edges](#merge-edges) as above.
   * if a suitable match is not found, add the new node, and [merge edges](#merge-edges) as above if needed.
+## Development Activities
+This section documents the state the alignment code and what future activities are planned.
 
+(5/15/2014)
+The alignment code receives all content from a single source as a single graph.   For example, when STUCCO loads content from a CVE source file all the content is transformed into a graphson structure and passed to alignment.  The alignment code "assumes" string it receives is a subgraph in the form of Graphson.   Alignment handles the merging of new content as individual vertices and edges without taking into account any topology/connectivity.    
+
+Of the two broad categories for alignment our first instantiation is only of the first category.    Here are the steps:
+
+1. Using only the vertices first:
+	- Each vertex’s unique ID is searched for within the knowledge graph (i.e., Titan). 
+	- If no vertex is found, then this vertex is created within the Knowledge graph.  
+	- If a vertex is found then the properties are “merged” with the vertex in the knowledge graph.    Properties that were not present are added and existing properties are appended to, overridden, or retained if they are newer than the vertex being merged.  The decisions for aligning vertices’ properties are associated with the property type which is encoded into the graphson schema which is associated with the ontology definition.  There are currently four types of merge methods:   keepNew,  appendList,  keepUpdates, and keepConfidence.
+2. Once all the vertices have been added the edges can be added.   
+	- Note, vertices must be added first or the new edges won’t find the vertices within the knowledge graph.   
+	- Using the edge definition (i.e., which vertices ID’s define an edge) we look for incoming and outgoing vertices as defined in the knowledge graph.    
+	- If an edge’s definition can’t find all the vertices, an error is logged and moves to the next edge.  
+	- When the respective vertices are found the process then creates a property map for the edge and adds the edge properties to that map, finally committing that edge to the knowledge graph.   NOTE: If an edge does exist we are not performing alignment with it, which may/will create duplicate edges.
+
+
+KNOWNS:
+- To perform alignment with Titan we go through the Rexster web interface and use Gremlin as a means to acquire and submit content to Titan.  
+
+ 
 ## General Concerns/Issues
 The section attempts to highlight issues that the current alignment process either needs to resolve.
 
@@ -83,7 +105,7 @@ Merging node confidence score properties will always use the same function acros
 
 Nodes can be added or merged into the knowledge graph. The edges associated with those nodes need to be added or merged as well. If both nodes were merged or added to the knowledge graph, the strategy for merging is based on whether or not there is an existing edge.
 
-  * *No* existing edge exists, add the egde.
+  * *No* existing edge exists, add the edge.
   * An existing edge exists, merge the properties of both edges, as [described above](#merge-properties).
 
 
@@ -100,7 +122,7 @@ However other node types, such as malware, will very rarely have matching IDs ev
 When searching for a matching node, the first step is to build a restricted set of potential matches.
 
 The purpose of this step is to reduce the number expensive of in-depth comparisons that are needed, by replacing most of them with a much cheaper comparison that eliminates most nodes.
-To start, only nodes of the same node type should be considered (eg. malware can only possibly match malware, etc.)
+To start, only nodes of the same node type should be considered (e.g. malware can only possibly match malware, etc.)
 Next, a "canopy" is found, which contains all potentially-matching nodes.
 The specifics of this depend on the comparison techniques for the field and node pairs chosen below, but as an example, assume that nodes are matched based on distance, and that the node distance depends on the weighted sum of property distances.  If one pair of properties have a large enough distance, that alone could make a match impossible, so comparing the remaining fields is not needed.
 
