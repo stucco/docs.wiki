@@ -11,6 +11,7 @@ There are two broad categories of alignment:
   * [Identify equivalent nodes](#identify-equivalent-nodes) and score the confidence that the two nodes refer to the same domain concept.
   * if a suitable match is found, [merge properties](#merge-properties) and [merge edges](#merge-edges) as above.
   * if a suitable match is not found, add the new node, and [merge edges](#merge-edges) as above if needed.
+
 ## Development Activities
 This section documents the state the alignment code and what future activities are planned.
 
