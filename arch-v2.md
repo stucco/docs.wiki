@@ -525,30 +525,3 @@ JSON (for HTTP), or specific to the client library used.
 ### Output Format
 
 HTTP/REST or using client library.
-
-
----------------------------------------------------------------------
-
-## Logging Service
-
-### Description
-
-The logging service collects and aggregates logs from each of the components. The log server is implemented as a [logstash](http://logstash.net/) server with an [elasticsearch](http://www.elasticsearch.org/) backend. 
-
-### Usage
-
-Sending logs to the server should be done via the [TCP input plugin](http://logstash.net/docs/1.3.2/inputs/tcp). The port number for the development environment can be found in the `logstash` configuration section of the [Vagrantfile](https://github.com/stucco/dev-setup/blob/master/Vagrantfile).
-
-The Vagrant VM is set up with a logstash server to aggregate log files. Log files can be input in multiple ways. There is a simple configuration set up in the Vagrantfile. The easiest way to send logs is to send them over a TCP connection. For an example in node.js and python, see https://gist.github.com/jgoodall/6323951
-
-### Input Transport Protocol
-
-TCP.
-
-### Input Format
-
-JSON. The log message should be a stringified JSON object with the log message in the @message field. Optionally, an array of tags can be added to the @tags field. Additional fields can be added as an object to the @fields field as key-value pairs.
-
-### Output
-
-To view the logs, use HTTP with a web browser. The web interface to logstash is implemented by [kibana (v3)](http://www.elasticsearch.org/overview/kibana/). For the kibana port number in the development environment, see `webserver_port` in the `kibana` configuration section of the [Vagrantfile](https://github.com/stucco/dev-setup/blob/master/Vagrantfile).
