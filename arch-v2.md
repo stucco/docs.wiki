@@ -159,9 +159,131 @@ There are two types of output messages: (1) messages with data and (2) messages 
 ## Scheduler
 
 ### Description
+The Scheduler is a Java application that uses the [Quartz Scheduler](http://www.quartz-scheduler.org) library for running the schedule. The Scheduler instantiates and runs collectors at the scheduled times. The schedule is specified in a configuration file.
+
+From a narrow implementation perspective, that's all the Scheduler does. However, from a broader architectural perspective, it makes sense to discuss major aspects of collection control together. Accordingly, we discuss configuration options and redundancy control here, even though most of their actual implementation is part of the collectors. 
+
+#### Configuration
+The schedule is maintained in the main Stucco configuration file, _stucco.yml_. In normal operation, the schedule is loaded into the _etcd_ configuration service, and the Scheduler reads it from there. For development and testing purposes, the schedule can also be read directly from file. 
+
+#### Running
+The Scheduler's main class is _gov.pnnl.stucco.utilities.CollectorScheduler_. It recognizes the following switches:
+
+- _-section_ . This tells the Scheduler what section of the configuration to use. It is currently a required switch and should be specified as "–section demo-load".
+- _-file_ . This tells the Scheduler to read the collector configuration from the given YAML file, typically stucco.yml.
+- _-url_ . This tells the Scheduler to read the collector configuration from the etcd service’s URL, which will typically be http://10.10.10.100:4001/v2/keys/ (the actual IP may vary depending on your setup). Alternatively, inside the VM, you can use localhost instead of the IP.
+
+#### Schedule Format
+Each exogenous collector’s configuration contains information about how and when to collect a source. Example from a configuration file:
+
+    default:
+    …
+      scheduler:
+        collectors:
+          -
+            source-name: Bugtraq
+            type: PSEUDO_RSS
+            data-type: unstructured
+            source-URI: http://www.securityfocus.com/vulnerabilities
+            content-type: text/html
+            crawl-delay: 2
+            entry-regex: 'href="(/bid/\d+)"'
+            tab-regex: 'href="(/bid/\d+/(info|discuss|exploit|solution|references))"'
+            next-page-regex: 'href="(/cgi-bin/index\.cgi\?o[^"]+)">Next &gt;<'
+            cron: 0 0 23 * * ?
+            now-collect: all`
+
+**source-name**
+
+The name of the source, used primarily as a key for RT.
+
+**type**
+
+The type key specifies the primary kind of collection for a source. Here's one way to categorize the types.
+
+###### Generic Collectors
+
+Collectors used to handle the most common cases:
+
+- RSS: An RSS feed
+- PSEUDO_RSS: A Web page acting like an RSS feed, potentially with multiple pages, multiple entries per page, and multiple subpages (tabs) per entry. This uses regular expressions to scrape the URLs it needs to traverse.
+- TABBED_ENTRY: A Web page with multiple subpages (tabs). In typical use, this will be a delegate for one of the above collectors, and won't be scheduled directly.
+- WEB: A single Web page. In typical use, this will be a delegate for one of the above collectors, and won't be scheduled directly.
+
+###### Site-Specific Collectors
+
+Collectors custom-developed for a specific source:
+
+- NVD: The National Vulnerability Database
+- BUGTRAQ: The Bugtraq pseudo-RSS feed. (Deprecated) Use PSEUDO_RSS.
+- SOPHOS: The Sophos RSS feed. (Deprecated) Use RSS with a tab-regex.
+
+###### Disk-Based Collectors
+
+Collectors used for test/debug, to "play back" previously-captured data:
+
+- FILE: A file on disk
+- FILEBYLINE: A file, treated as one document per line
+- DIRECTORY: A directory on disk
+
+##### source-uri
+
+The URI for a source.
+
+##### crawl-delay
+
+The minimum number of seconds to wait between requests to a site.
+
+##### *-regex
+
+The collectors use regular expressions (specifically Java regexes) to scrape additional links to traverse. There are currently keys for three kinds of links:
+
+- entry-regex: In a PSEUDO_RSS feed, this regex is used to identify the individual entries.
+- tab-regex: In an RSS or PSEUDO_RSS feed, this regex is used to identify the subpages (tabs) of a page.
+- next-page-regex: In a PSEUDO_RSS feed, this regex is used to identify the next page of entries.
+
+##### cron
+
+When to collect is specified in the form of a Quartz scheduler cron expression.
+
+CAUTION: Quartz's first field is SECONDS, not MINUTES like some crons.
+There are seven whitespace-delimited fields (six required, one optional):
+
+`s m h D M d [Y]`
+These are seconds, minutes, hours, day of month, month, day of week, and year
+
+- Specify * to mean “every”
+- Exactly one of the D/d fields must be specified as ? to indicate it isn’t used
+In addition, we support specifying a cron expression of now, to mean “immediately run once”.
+
+**now-collect**
+
+The now-collect configuration key is intended as an improvement on the now cron option, offering more nuanced control over scheduler start-up behavior. This key can take the following values:
+
+- `all`: Collect as much as possible, skipping URLs already collected
+- `new`: Collect as much as possible, but stop once we find a URL that's already collected
+- `none`: Collect nothing; just let the regular schedule do it
+
+#### Reducing Redundant Collection
+
+Most of the Scheduler consists of fairly straightforward use of Quartz. The one area that is slightly more complicated is the logic used to try to prevent or at least reduce redundant collection and messaging. We’re trying to avoid collecting pages that haven’t changed since the last collection. Sometimes we may not have sufficient information to avoid such redundant collection, but we can still try to detect the redundancy and avoid re-messaging the content to the rest of Stucco.
+
+Our strategy is to use built-in HTTP features to prevent redundant collection where possible, and to use internal bookkeeping to detect redundant collection when it does happen. We implement this strategy using the following tactics:
+
+- We use HTTP HEAD requests to see if GET requests are necessary. In some cases the HEAD request will be enough to tell that there is nothing new to collect. 
+- We make both HTTP HEAD and GET requests conditional, using HTTP’s If-Modified-Since and If-None-Match request headers. If-Modified-Since checks against a timestamp.  If-None-Match checks against a previously returned response header called an ETag (entity tag). An ETag is essentially an ID of some sort, often a checksum.
+- We record a SHA-1 checksum on collected content, so we check it for a match the next time. This is necessary because not all sites run the conditional checks. For a feed, the checksum is performed on the set of feed URLs.
+
+Because of the timing of the various checks, they are conducted within the collectors.
+
+The internal bookkeeping is currently kept in the CollectorMetadata.db file. Each entry is a whitespace-delimited line containing URL, last collection time, SHA-1 checksum, and UUID.
 
 ### State
+The Scheduler runs the schedule as expected, controlling when the collectors execute. Other aspects of collection control are less complete, and need improvements in the following areas:
 
+- Exception Handling. Minor exceptions during collection are generally ignored. However no attempt is yet made to deal with more serious exceptions. In particular, no attempt is made to ensure that the metadata recording, document storage, and message sending are performed in a transactional manner. The Scheduler does have a shutdown hook so it can attempt to exit gracefully for planned shutdowns.
+- Collector Metadata Storage. This is currently implemented strictly as proof-of-principle. Metadata is stored to a flat file, requiring constant re-loading and re-writing of the entire file. We know this won't scale, and plan to migrate to an embedded database. 
+- Leveraging robots.txt. The code does not currently read a site's robots.txt file. It should do so in order to determine the throttling setting, as well as know if it should avoid collection of some files. Currently, we can honor these in the configuration file by using the crawl-delay setting and by only specifying URLs that are fair game.
 
 ---------------------------------------------------------------------
 
