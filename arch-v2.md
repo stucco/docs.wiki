@@ -79,7 +79,16 @@ If we are writing the collector, JSON. If not, whatever format the agent uses.
 
 ### State
 
-Stand-alone collectors may require state state (state should be stored with the scheduler, such as the last time a site was downloaded). Host-based collectors may need to store state (e.g. when the last collection was run).
+Stand-alone collectors may require state (state should be stored with the scheduler, such as the last time a site was downloaded). Host-based collectors may need to store state (e.g. when the last collection was run).
+
+### Post-Processing
+
+Even after collection has taken place there the content may required additional handling.  For example, the NVD source is tar'd and gzipped.  We specifically provide a post-processing method that will untar and unzip the file before it is further sent on through the pipeline.  We've added following post-processing actions on the content:
+
+- unzip:  uncompresses the content by first determining the compression type based on the file extension .gz, bz2, etc...
+- tar-unzip: untar's the files content prior to uncompressing the content.
+- removeHTML:  Applies the [Boilerpipe](https://github.com/kohlschutter/boilerpipe) process to the content to extract the base text content, ignores the boilerplate/template content in a webpage.  In addition, it also use the [Apache TIKA](https://tika.apache.org/) library to extract the documents metadata.  Recommended for use on **all** unstructured text sources.
+
 
 ### Input Transport Protocol
 
