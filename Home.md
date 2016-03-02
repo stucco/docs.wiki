@@ -8,6 +8,7 @@ stucco documentation
 * [Development](development)
 * [Testing](testing)
 * [Deployment](deployment)
+* [Roadmap](roadmap)
 
 
 ## Additional documentation
