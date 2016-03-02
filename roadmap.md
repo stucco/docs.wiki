@@ -1,7 +1,7 @@
-# Stucco Roadmap
+Stucco Roadmap
 ===============
 
-## Roadmap to Version 1.0
+### Roadmap to Version 1.0
 1. Write full integration tests
 2. Test OrientDB and in-memory database connection
 3. Implement Titan database connection
@@ -14,7 +14,7 @@
 10. Replace document-service
 11. Finish STIX alignment
 
-## Roadmap to Version 2.0
+### Roadmap to Version 2.0
 1. Write a full NLP paper
 2. Write a Stucco paper
 3. Docker container
