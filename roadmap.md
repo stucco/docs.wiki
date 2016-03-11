@@ -22,7 +22,7 @@ Stucco Roadmap
 5. Improve UI (use React/Redux)
 6. Add feature to edit graph from the UI
 7. Integrate with external data sources (e.g. Splunk)
-8. Add database connection for Postgres or MariaDB
+8. Add database connection for Elasticsearch Graph API, Postgres or MariaDB
 9. Information extraction feedback loop
 	* Separate info extraction UI
 	* API for MEM trainer (UI -> MEM trainer)
