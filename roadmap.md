@@ -6,13 +6,14 @@ Stucco Roadmap
 2. Test OrientDB and in-memory database connection
 3. Implement Titan database connection
 4. Finish STIX integration into the UI
-5. Finish new entity extraction implementation
-6. Make demo / movie
-7. Finish Linux packages
-8. Update dev-setup to utilize new features and packages
-9. Update Stanford demo
-10. Replace document-service
-11. Finish STIX alignment
+5. Finish STIX alignment
+6. Finish new entity extraction implementation
+7. Replace document-service
+8. Finish Linux packages
+9. Update dev-setup to utilize new features and packages
+10. Update Stanford demo
+11. Make demo / movie
+12. Update [docs](https://github.com/stucco/docs/wiki)
 
 ### Roadmap to Version 2.0
 1. Write a full NLP paper
