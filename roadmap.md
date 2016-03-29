@@ -3,14 +3,14 @@ Stucco Roadmap
 
 ### Roadmap to Version 1.0
 1. Write full integration tests
-2. Test OrientDB and in-memory database connection
+2. ~~Test OrientDB and in-memory database connection~~
 3. Implement Titan database connection
-4. Finish STIX integration into the UI
-5. Finish STIX alignment
+4. ~~Finish STIX integration into the UI~~
+5. ~~Finish STIX alignment~~
 6. Finish new entity extraction implementation
-7. Replace document-service
-8. Finish Linux packages
-9. Update dev-setup to utilize new features and packages
+7. Replace document-service with Elasticsearch ([mapper attachments plugin](https://www.elastic.co/guide/en/elasticsearch/plugins/2.2/mapper-attachments.html))
+8. Update dev-setup to utilize new features and packages
+9. Finish Linux packages
 10. Update Stanford demo
 11. Make demo / movie
 12. Update [docs](https://github.com/stucco/docs/wiki)
