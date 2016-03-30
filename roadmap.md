@@ -7,7 +7,7 @@ Stucco Roadmap
 3. Implement Titan database connection
 4. ~~Finish STIX integration into the UI~~
 5. ~~Finish STIX alignment~~
-6. Finish new entity extraction implementation
+6. ~~Finish new entity extraction implementation~~
 7. Replace document-service with Elasticsearch ([mapper attachments plugin](https://www.elastic.co/guide/en/elasticsearch/plugins/2.2/mapper-attachments.html))
 8. Update dev-setup to utilize new features and packages
 9. Finish Linux packages
