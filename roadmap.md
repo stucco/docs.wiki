@@ -4,7 +4,6 @@ Stucco Roadmap
 ### Roadmap to Version 1.0
 1. Write full integration tests
 2. ~~Test OrientDB and in-memory database connection~~
-3. Implement Titan database connection
 4. ~~Finish STIX integration into the UI~~
 5. ~~Finish STIX alignment~~
 6. ~~Finish new entity extraction implementation~~
