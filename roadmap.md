@@ -20,10 +20,10 @@ Stucco Roadmap
 1. Update packer script
 1. Replace document-service with Elasticsearch ([mapper attachments plugin](https://www.elastic.co/guide/en/elasticsearch/plugins/2.2/mapper-attachments.html))
 1. Improve UI (use React/Redux)
-1. Add feature to edit graph from the UI
 1. Integrate with external data sources (e.g. Splunk)
 1. Add database connection for Elasticsearch Graph API, Postgres or MariaDB
-1. Information extraction feedback loop
+1. Add feature to edit graph from the UI (student project)
+1. Information extraction feedback loop (student project)
 	* Separate info extraction UI
 	* API for MEM trainer (UI -> MEM trainer)
 	* MEM trainer
