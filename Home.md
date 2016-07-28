@@ -3,13 +3,9 @@ stucco documentation
 
 ## Documents
 
-* [Architecture](arch-v1)
-* [Milestone](milestones)
-* [Development](development)
-* [Testing](testing)
-* [Deployment](deployment)
 * [Roadmap](roadmap)
-
+* [Deployment](deployment)
+* [Testing](testing)
 
 ## Additional documentation
 
