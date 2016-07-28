@@ -13,12 +13,12 @@ See instructions in the [dev-setup repo](https://github.com/stucco/dev-setup/)
 
 ### Install from packages
 
-* [Install dependencies](install_dependencies.md)
+* [Install dependencies](install_dependencies)
 
-* [Install Stucco packages](install_from_packages.md)
+* [Install Stucco packages](install_from_packages)
 
 ### Build from source
 
-* [Install dependencies](install_dependencies.md)
+* [Install dependencies](install_dependencies)
 
-* [Build and install Stucco components from source](install_from_source.md)
+* [Build and install Stucco components from source](install_from_source)
