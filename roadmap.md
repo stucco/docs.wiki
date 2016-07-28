@@ -34,6 +34,7 @@ Stucco Roadmap
 1. Improved logging & log configuration
 1. Improved Provonance for knowledge graph contents
 1. Complete comparison of graph data stores
+1. Short paper on comparison of graph data stores
 1. Replace document-service with Elasticsearch ([mapper attachments plugin](https://www.elastic.co/guide/en/elasticsearch/plugins/2.2/mapper-attachments.html))
 
 ### Roadmap to Version 2.0
