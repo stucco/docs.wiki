@@ -1,28 +1,24 @@
 Deployment
 ==========
 
-This document provides instructions for deploying stucco. To set up the Vagrant development/testing VM, see https://github.com/stucco/dev-setup.
+There are several options available for deploying stucco:
 
-### Set up Storm
+### Use a pre-built Virtual Machine
 
-To be able to push code out to a storm cluster from your host OS, you will need to download the storm project:
+Images available on [Atlas](https://atlas.hashicorp.com/stucco)
 
-    cd /usr/local
-    sudo curl --silent -L https://dl.dropboxusercontent.com/s/tqdpoif32gufapo/storm-${VERSION}.tar.gz -o storm.tgz
-    sudo tar xzfv storm.tgz
-    sudo ln -s ../storm-${VERSION}/bin/storm bin/storm
-    sudo rm -f storm.tgz
-    sudo chmod +x bin/storm
+### Build a local Virtual Machine with Vagrant
 
+See instructions in the [dev-setup repo](https://github.com/stucco/dev-setup/)
 
-### Deploy to Storm Cluster
+### Install from packages
 
-To package a project into a jar file for deployment to a cluster, you can run `sbt assembly` and submit the jar file using `storm jar /path/to/archive.jar class.of.Topology [args...]`.
+* [Install dependencies](install_dependencies.md)
 
-More information about submitting to a storm cluster can be found in the [storm command line client documentation](https://github.com/nathanmarz/storm/wiki/Command-line-client).
+* [Install Stucco packages](install_from_packages.md)
 
+### Build from source
 
-### Openstack
+* [Install dependencies](install_dependencies.md)
 
-* run several rt instances in docker containers, on a [one-node openstack deployment](openstack_dev_single.md)
-* run an [openstack deployment with several nodes](openstack_dev_cluster.md)
+* [Build and install Stucco components from source](install_from_source.md)
