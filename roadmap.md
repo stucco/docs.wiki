@@ -22,7 +22,7 @@ Stucco Roadmap
 1. Update ansible roles to support CentOS
 1. Automate RPM and DEB Packaging
 1. Reduce RPM and DEB file size (by reducing JAR size)
-1. Update and packer and vagrant scripts
+1. Update packer and vagrant scripts
 1. Automate vagrant and packer build process
 1. Transition UI to React/Redux
 1. Improve UI error handling
