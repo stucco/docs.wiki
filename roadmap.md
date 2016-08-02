@@ -27,6 +27,8 @@ Stucco Roadmap
 1. Transition UI to React/Redux
 1. Improve UI error handling
 1. Transition from SupervisorD to systemd
+1. Add TTL option to high-volume data types in knowledge graph
+1. Add option to use Kafka as message queue
 
 ### Version 1.3 (Planned Winter 2016)
 1. Improved Relation Extraction
