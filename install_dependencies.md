@@ -90,14 +90,14 @@ To exclude the default postgres packages in yum, add this line:
 to the appropriate config file for your distro, described here: https://wiki.postgresql.org/wiki/YUM_Installation#Configure_your_YUM_repository
 
 Install the postgres package repo:  
-`sudo yum localinstall http://yum.postgresql.org/9.4/redhat/rhel-6-x86_64/pgdg-centos94-9.4-1.noarch.rpm`  
+`sudo yum localinstall http://yum.postgresql.org/9.5/redhat/rhel-6-x86_64/pgdg-centos95-9.5-1.noarch.rpm`  
 Or similar, as described in link above.
 
 Install PostgreSQL with:  
-`sudo yum install postgresql94-server`  
-`sudo yum install postgresql94-contrib`  
+`sudo yum install postgresql95-server`  
+`sudo yum install postgresql95-contrib`  
 
-Change allowed login types, by editing the `/var/lib/pgsql/9.4/data/pg_hba.conf` file to match:  
+Change allowed login types, by editing the `/var/lib/pgsql/9.5/data/pg_hba.conf` file to match:  
 ```bash
 # IPv4 local connections:
 host    all             all             127.0.0.1/32            md5  
@@ -107,11 +107,11 @@ host    all             all             ::1/128                 md5
 (Note that if this file is not at this location, it can be found with the `SHOW hba_file;` query.)  
 
 To initialize postgres, run:  
-`sudo service postgresql-9.4 initdb`  
+`sudo service postgresql-9.5 initdb`  
 (Note that this is only needed once.)
 
 To start postgres service:  
-`sudo service postgresql-9.4 start`
+`sudo service postgresql-9.5 start`
 
 ### (Database Option 2) Install OrientDB (Required for stucco 1.0)
 
