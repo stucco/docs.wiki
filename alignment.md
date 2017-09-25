@@ -32,4 +32,4 @@ Of the two broad categories for alignment our first instantiation is only of the
 
 KNOWNS:
 - To perform alignment with Titan we go through the Rexster web interface and use Gremlin as a means to acquire and submit content to Titan.  
-- To perform alignment with Postgres we load alignment rules written in PL/pgSQL into database during initialization and all alignment process is occurring inside of a database.
+- To perform alignment with Postgres we load alignment rules written in PL/pgSQL into database during initialization, and all alignment process is occurring inside of a database.
