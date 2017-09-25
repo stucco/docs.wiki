@@ -6,7 +6,7 @@ There are two broad categories of alignment:
 
 1. Merging new nodes that have canonical names / unique IDs (e.g. CVE #):
   * If a matching canonical name is *not* found in the knowledge graph, add the node.
-  * If a matching canonical name is found in the knowledge graph, [merge properties](#merge-properties) and [merge edges](#merge-edges).
+  * If a matching canonical name is found in the knowledge graph, [merge properties](alignment-research-avenues#merge-properties) and [merge edges](#merge-edges).
 2. Merging nodes without canonical names / unique IDs (e.g. malware). Some of these nodes may not have a canonical name, others may have a canoncial name but it is not available:
   * [Identify equivalent nodes](#identify-equivalent-nodes) and score the confidence that the two nodes refer to the same domain concept.
   * if a suitable match is found, [merge properties](#merge-properties) and [merge edges](#merge-edges) as above.
