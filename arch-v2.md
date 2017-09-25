@@ -332,10 +332,10 @@ There are two types of messages: (1) messages with data and (2) messages without
 
 RT will send an acknowledgement to the queue when the messages are received, so that the queue can release these resources.
 
-##### Output Transport Protocol
+### Output Transport Protocol
 Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
 
-##### Output Format
+### Output Format
 Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses SQL statements.
 
 ### RT Components
