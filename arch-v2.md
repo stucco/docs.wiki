@@ -543,8 +543,11 @@ A JSON-formatted subgraph of the vertices and edges is created, which loosely re
 		]
 	}
 
+##### Output Transport Protocol
+Directly passed Java object.
+
 ##### Output Format
-XML-formatted STIX data
+JSON-formatted subgraph, similar to input format.
 
 #### Graph Database Connection
 
@@ -552,9 +555,15 @@ XML-formatted STIX data
 The graph database connection is an interface with specific implementations for each supported database. This interface implements reads from, and writes to, the knowledge graph.
 
 ##### Input Transport Protocol
-Depends on the database. Latest implementation was PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
+Directly passed Java object.
 
 ##### Input Format
+JSON-formatted subgraph, similar to input format.
+
+##### Output Transport Protocol
+Depends on the database. Latest implementation was PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
+
+##### Output Format
 Depends on the database. Latest implementation was PostgreSQL relational database, which uses SQL statements.
 
 ---------------------------------------------------------------------
