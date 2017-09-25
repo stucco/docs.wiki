@@ -552,7 +552,7 @@ XML-formatted STIX data
 The graph database connection is an interface with specific implementations for each supported database. This interface implements reads from, and writes to, the knowledge graph.
 
 ##### Input Transport Protocol
-Depends on the database. Latest implementation was PostgreSQL relational database, which uses jdbc library to execute SQL statements.
+Depends on the database. Latest implementation was PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
 
 ##### Input Format
 Depends on the database. Latest implementation was PostgreSQL relational database, which uses SQL statements.
@@ -617,17 +617,17 @@ The API will provide functions that facilitate common operations (eg. get a node
 
 ### Routes
 
-* `host:port/search`
+* `host:port/api/search`
   Returns a list of all nodes that match the search query.
-* `vertex/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
+* `host:port/api/vertex/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
   Returns the node with the specified `<vertName>` or `<vertID>`.
-* `host:port/inEdges/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
+* `host:port/api/inEdges/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
   Returns the in-bound edges to the specified node.
-* `host:port/outEdges/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
+* `host:port/api/outEdges/vertexType=<vertType>&name=<vertName>&id=<vertID>`  
   Returns the out-bound edges to the specified node.
-* `host:port/count/vertices`
+* `host:port/api/count/vertices`
   Returns a count of all nodes in the knowledge graph.
-* `host:port/count/edges`
+* `host:port/api/count/edges`
   Returns a count of all edges in the knowledge graph.
 
 ### Transport Protocol
