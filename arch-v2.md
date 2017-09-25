@@ -1,6 +1,6 @@
 # Stucco Architecture
 
-![Architecture diagram](arch-2017-01.png)
+![Architecture diagram](https://github.com/stucco/docs/blob/master/diagrams/arch-2017-01.png)
 
 
 ## Building
@@ -151,8 +151,8 @@ The [message options](http://www.rabbitmq.com/amqp-0-9-1-reference.html#class.ba
 
 The corresponding binding keys for the [queue](http://www.rabbitmq.com/amqp-0-9-1-quickref.html#class.queue) defined in the spout will can use the wildcards to determine which spout should handle which messages:
 
-* * (star) can substitute for exactly one word.
-* # (hash) can substitute for zero or more words.
+* _*_ (star) can substitute for exactly one word.
+* _#_ (hash) can substitute for zero or more words.
 
 For example, `stucco.in.#` would listen for all input.
 
