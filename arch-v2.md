@@ -544,7 +544,7 @@ A JSON-formatted subgraph of the vertices and edges is created, which loosely re
 	}
 
 ##### Output Format
-XML-formated STIX data
+XML-formatted STIX data
 
 #### Graph Database Connection
 
