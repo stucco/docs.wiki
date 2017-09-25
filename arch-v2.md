@@ -322,9 +322,7 @@ The message queue should pass on the data as is from collectors.
 
 [RT](https://github.com/stucco/rt) is the Real-time processing component of Stucco.
 
-If the data it receives is not already included in the document store, it will be added.
-
-The data it receives will be transformed into a graph, consistent with [STIX 1.X](https://stixproject.github.io), and then aligned with the knowledge graph.
+The data it receives will be transformed into a subgraph, consistent with the [STIX 1.X](https://stixproject.github.io) format, and then aligned with the knowledge graph.
 
 ### Input Transport Protocol
 [Advanced Message Queuing Protocol (AMQP)](http://www.rabbitmq.com/protocol.html), as implemented in RabbitMQ.
@@ -334,13 +332,11 @@ There are two types of messages: (1) messages with data and (2) messages without
 
 RT will send an acknowledgement to the queue when the messages are received, so that the queue can release these resources.
 
-### Output Transport Protocol
-[See Alignment](alignment)
-There is also an option to write out a file in STIX XML format.
+##### Output Transport Protocol
+Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
 
-### Output Format
-[See Alignment](alignment)
-There is also an option to write out a file in STIX XML format.
+##### Output Format
+Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses SQL statements.
 
 ### RT Components
 
@@ -371,20 +367,8 @@ JSON object with the following fields:
 ##### Description
 The Entity Extractor obtains an unstructured document's content either from the message, or by requesting the document from the document-service. The document content is then annotated with cyber-domain concepts.
 
-##### Input Transport Protocol
-[Advanced Message Queuing Protocol (AMQP)](http://www.rabbitmq.com/protocol.html), as implemented in RabbitMQ.
-
 ##### Input Format
-JSON object with the following fields:
-
-* `uuid` (string) - the hash value of the message
-* `source` (string) - the routing key
-* `timestamp` (long) - the timestamp indicating when the message was collected
-* `contentIncl` (boolean) - indicates if the data is included in the message
-* `message` (string) - the data, if included in the message; the document id to retrieve the data, otherwise
-
-##### Output Transport Protocol
-Directly passed Java object.
+Java String.
 
 ##### Output Format
 Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotation)
@@ -413,11 +397,8 @@ Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotati
      * CyberEntity: cyber domain label for the token
   * ParseTree: sentence structure as a tree
 
-##### Output Transport Protocol
-Directly passed Java object.
-
 ##### Output Format
-A JSON-formatted subgraph of the vertices and edges is created, which loosely resembles the STIX data model.
+A JSON-formatted subgraph of the vertices and edges, which loosely resembles the STIX data model.
 	
 	{
 		"vertices": {
@@ -454,23 +435,11 @@ A JSON-formatted subgraph of the vertices and edges is created, which loosely re
 ##### Description
 The STIXExtractors transforms a structured document into its corresponding STIX subgraph. This component also handles the output of the unstructured document once it is transformed into a structured subgraph.
 
-##### Input Transport Protocol
-[Advanced Message Queuing Protocol (AMQP)](http://www.rabbitmq.com/protocol.html), as implemented in RabbitMQ.
-
 ##### Input Format
-JSON object with the following fields:
-
-* `uuid` (string) - the hash value of the message
-* `source` (string) - the routing key
-* `timestamp` (long) - the timestamp indicating when the message was collected
-* `contentIncl` (boolean) - indicates if the data is included in the message
-* `message` (string) - the data, if included in the message; the document id to retrieve the data, otherwise
-
-##### Output Transport Protocol
-Directly passed Java object.
+Java String.
 
 ##### Output Format
-A JSON-formatted subgraph of the vertices and edges is created, which loosely resembles the STIX data model.
+A JSON-formatted subgraph of the vertices and edges, which loosely resembles the STIX data model.
 	
 	{
 		"vertices": {
@@ -507,11 +476,8 @@ A JSON-formatted subgraph of the vertices and edges is created, which loosely re
 ##### Description
 The Alignment component aligns and merges the new subgraph into the full knowledge graph.
 
-##### Input Transport Protocol
-Directly passed Java object.
-
 ##### Input Format
-A JSON-formatted subgraph of the vertices and edges is created, which loosely resembles the STIX data model.
+A JSON-formatted subgraph of the vertices and edges, which loosely resembles the STIX data model.
 	
 	{
 		"vertices": {
@@ -543,28 +509,22 @@ A JSON-formatted subgraph of the vertices and edges is created, which loosely re
 		]
 	}
 
-##### Output Transport Protocol
-Directly passed Java object.
-
 ##### Output Format
-JSON-formatted subgraph, similar to input format.
+JSON-formatted subgraph.
 
 #### Graph Database Connection
 
 ##### Description
 The graph database connection is an interface with specific implementations for each supported database. This interface implements reads from, and writes to, the knowledge graph.
 
-##### Input Transport Protocol
-Directly passed Java object.
-
 ##### Input Format
-JSON-formatted subgraph, similar to input format.
+JSON-formatted subgraph. (See Alignment output format.)
 
 ##### Output Transport Protocol
-Depends on the database. Latest implementation was PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
+Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses a [jdbc driver](https://jdbc.postgresql.org) to execute SQL statements.
 
 ##### Output Format
-Depends on the database. Latest implementation was PostgreSQL relational database, which uses SQL statements.
+Depends on the data storage technology. The current implementation is PostgreSQL relational database, which uses SQL statements.
 
 ---------------------------------------------------------------------
 
@@ -618,9 +578,7 @@ JSON.
 
 ### Description
 
-The Query Service provides a RESTful HTTP service, which communicates with the Graph Database Connection API to allow the Alignment component, the UI, and any third-party applications to interface with the graph database, implemented in [PostgreSQL](https://www.postgresql.org).
-
-This API provides an interface over HTTP.
+The Query Service provides a RESTful web service, which communicates with the Graph Database Connection API to allow the UI and any third-party applications to interface with the knowledge graph, implemented in [PostgreSQL](https://www.postgresql.org).
 
 The API will provide functions that facilitate common operations (eg. get a node by ID).
 
