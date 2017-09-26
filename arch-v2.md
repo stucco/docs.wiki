@@ -368,10 +368,13 @@ JSON object with the following fields:
 The Entity Extractor obtains an unstructured document's content either from the message, or by requesting the document from the document-service. The document content is then annotated with cyber-domain concepts.
 
 ##### Input Format
-Java String.
+Two Java Strings: 
+
+* document title
+* document text content
 
 ##### Output Format
-Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotation)
+Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotation) with the following information:
 
 * Text: original raw text
 * Sentences: list of sentences
@@ -387,7 +390,7 @@ Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotati
 The Relation Extractor discovers relationships between the concepts and constructs a subgraph of this knowledge.
 
 ##### Input Format
-Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotation)
+Java String representing the data source, and an Annotated document object (https://nlp.stanford.edu/nlp/javadoc/javanlp/Annotation) with the following information:
 
 * Text: original raw text
 * Sentences: list of sentences
@@ -436,7 +439,7 @@ A JSON-formatted subgraph of the vertices and edges, which loosely resembles the
 The STIXExtractors transforms a structured document into its corresponding STIX subgraph. This component also handles the output of the unstructured document once it is transformed into a structured subgraph.
 
 ##### Input Format
-Java String.
+Java String representing the data
 
 ##### Output Format
 A JSON-formatted subgraph of the vertices and edges, which loosely resembles the STIX data model.
